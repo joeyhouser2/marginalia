@@ -1,0 +1,39 @@
+# Central config for the whole pipeline. Edit paths/models/hyperparameters here.
+
+# Base model that gets fine-tuned (and used for generation).
+base_model: Qwen/Qwen2.5-7B-Instruct
+
+# Vision-language model used to transcribe handwritten margin photos.
+#   Smaller/faster alternative: Qwen/Qwen2.5-VL-3B-Instruct
+vlm_model: Qwen/Qwen2.5-VL-7B-Instruct
+
+paths:
+  raw_images: data/raw_images          # put your margin photos here
+  transcribed: data/transcribed/notes.jsonl
+  dataset_dir: data/dataset            # train.jsonl / val.jsonl written here
+  adapter_dir: outputs/adapter         # trained LoRA adapter
+
+# Voice/persona used in the training system prompts and at generation time.
+# Make this describe YOU as a reader if you like (kept generic by default).
+voice: "the author's own reading voice"
+
+train:
+  epochs: 3
+  learning_rate: 2.0e-4
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  max_seq_len: 1024
+  batch_size: 1
+  grad_accum: 8
+  val_fraction: 0.1
+  seed: 42
+
+generate:
+  temperature: 0.9
+  top_p: 0.95
+  repetition_penalty: 1.1
+  max_new_tokens: 80
+
+# 4-bit quantization for both training (QLoRA) and low-VRAM inference.
+load_in_4bit: true

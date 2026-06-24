@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Training artifacts / models
+outputs/
+*.safetensors
+*.bin
+
+# Your private content — photos and transcribed notes stay local
+data/raw_images/*
+data/transcribed/*
+data/dataset/*
+!data/**/.gitkeep
+!data/transcribed/notes.example.jsonl
+
+# HF cache if it lands in-tree
+.cache/
+
+# Local Claude Code settings (machine-specific permissions)
+.claude/settings.local.json
